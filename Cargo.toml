@@ -1,0 +1,48 @@
+[package]
+name = "massive_sim_engine"
+version = "0.1.0"
+edition = "2021"
+authors = ["Andres Salazar"]
+description = "Motor de Simulación Masiva Determinista GPU-Driven - Rust + CUDA + ASM"
+repository = "https://github.com/AndreeSalazar/Game_Engine_X"
+license = "MIT"
+
+[dependencies]
+# GPU Rendering moderno
+wgpu = "0.19"
+winit = "0.29"
+pollster = "0.3"
+bytemuck = { version = "1.14", features = ["derive"] }
+
+# Logging y utilidades
+log = "0.4"
+env_logger = "0.11"
+
+# Matemáticas
+glam = "0.25"
+
+# Async runtime
+tokio = { version = "1", features = ["rt", "macros"] }
+
+# Serialización (para determinismo/replay)
+serde = { version = "1.0", features = ["derive"] }
+bincode = "1.3"
+
+[features]
+default = []
+cuda = []
+asm_timing = []
+
+[build-dependencies]
+# Para compilar ASM
+nasm-rs = "0.2"
+# Para compilar CUDA
+cc = "1.0"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+
+[profile.dev]
+opt-level = 1
